@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="Atendimento digital simples, rápido e seguro. Preencha seus dados e nossa equipe entrará em contato.">
+  <title>AutoFlow Pro | Atendimento digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Meta Pixel: informe seu ID em app.js para ativar. -->
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AutoFlow Pro início"><span class="brand-mark">A</span><span>AutoFlow <b>Pro</b></span></a>
+    <a class="top-link" href="#como-funciona">Como funciona <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ATENDIMENTO DIGITAL</div>
+        <h1>O próximo passo começa <span>por aqui.</span></h1>
+        <p>Conte um pouco sobre o que você precisa. É rápido, simples e nossa equipe poderá continuar seu atendimento.</p>
+        <div class="trust-row"><span>✓ Processo simples</span><span>✓ Seus dados protegidos</span></div>
+      </div>
+
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="form-heading">
+          <div><span class="step-kicker">FORMULÁRIO DE ATENDIMENTO</span><h2 id="form-title">Vamos começar?</h2></div>
+          <span class="step-count" id="step-count">01 / 03</span>
+        </div>
+        <div class="progress"><span id="progress-fill"></span></div>
+        <form id="lead-form" novalidate>
+          <section class="form-step active" data-step="0">
+            <h3>Como podemos chamar você?</h3>
+            <p class="step-description">Primeiro, precisamos conhecer você.</p>
+            <label for="name">Nome completo</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Digite seu nome" required minlength="2">
+            <label for="phone">WhatsApp com DDD</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+          </section>
+          <section class="form-step" data-step="1">
+            <h3>Qual é o seu interesse?</h3>
+            <p class="step-description">Escolha a opção que melhor descreve o que procura.</p>
+            <label for="interest">Assunto</label>
+            <select id="interest" name="interest" required>
+              <option value="">Selecione uma opção</option>
+              <option>Quero conhecer os serviços</option>
+              <option>Quero solicitar um orçamento</option>
+              <option>Quero tirar uma dúvida</option>
+              <option>Quero falar com um atendente</option>
+              <option>Outro assunto</option>
+            </select>
+            <label for="details">Conte mais (opcional)</label>
+            <textarea id="details" name="details" rows="3" placeholder="Escreva uma breve mensagem"></textarea>
+          </section>
+          <section class="form-step" data-step="2">
+            <h3>Onde podemos responder?</h3>
+            <p class="step-description">Confirme seus dados para concluir o envio.</p>
+            <label for="email">E-mail (opcional)</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com">
+            <label class="consent"><input id="consent" type="checkbox" required><span>Autorizo o uso dos dados informados para retorno sobre este atendimento. Li e concordo com o aviso de privacidade.</span></label>
+            <p class="privacy-note">Seus dados serão usados somente para tratar sua solicitação e conforme a configuração de privacidade do responsável pelo site.</p>
+          </section>
+          <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn-back" id="back-btn" type="button" hidden>Voltar</button>
+            <button class="btn-primary" id="next-btn" type="button">Continuar <span>→</span></button>
+            <button class="btn-primary" id="submit-btn" type="submit" hidden>Enviar solicitação <span>→</span></button>
+          </div>
+          <p class="secure-note"><span>♢</span> Seus dados são tratados com cuidado.</p>
+        </form>
+        <div class="success-state" id="success-state" hidden>
+          <div class="success-icon">✓</div><h3>Solicitação recebida!</h3>
+          <p>Obrigado por entrar em contato. Sua solicitação foi registrada neste dispositivo ou enviada ao banco de dados, conforme a configuração do projeto.</p>
+          <a class="btn-primary whatsapp-link" id="whatsapp-link" href="#" target="_blank" rel="noopener">Continuar pelo WhatsApp ↗</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="how" id="como-funciona">
+      <div><span class="step-kicker">SEM COMPLICAÇÃO</span><h2>Um caminho simples até o atendimento.</h2></div>
+      <div class="how-grid">
+        <article><span>01</span><h3>Preencha</h3><p>Informe seus dados e escolha o assunto.</p></article>
+        <article><span>02</span><h3>Envie</h3><p>Revise as informações e envie sua solicitação.</p></article>
+        <article><span>03</span><h3>Converse</h3><p>Continue o atendimento pelo canal configurado.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>AutoFlow <b>Pro</b></span></a><span>Atendimento digital • <span id="year"></span></span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
