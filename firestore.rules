@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /leads/{leadId} {
+      // Visitantes podem enviar leads, mas não podem ler, alterar ou apagar registros.
+      allow create: if request.resource.data.keys().hasAll(['name','phone','interest','consent','createdAt','status'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 10
+        && request.resource.data.phone.size() <= 24
+        && request.resource.data.interest is string
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'novo';
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
